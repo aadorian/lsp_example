@@ -1,0 +1,104 @@
+{
+  "name": "bash-lsp-example",
+  "displayName": "Bash LSP Example",
+  "description": "Minimal VS Code extension with a Language Server for shell scripts",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:shellscript",
+    "onWalkthrough:local.bash-lsp-example#lspInteraction",
+    "onCommand:bashLspExample.openDemo",
+    "onCommand:bashLspExample.openInteractionGuide"
+  ],
+  "main": "./out/client/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "bashLspExample.openDemo",
+        "title": "Bash LSP Example: Open Demo Script",
+        "category": "Bash LSP Example"
+      },
+      {
+        "command": "bashLspExample.openInteractionGuide",
+        "title": "Bash LSP Example: Open Interaction Guide",
+        "category": "Bash LSP Example"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "lspInteraction",
+        "title": "Bash LSP: How interaction works",
+        "description": "Follow how the VS Code extension (language client) and the Node language server cooperate using the Language Server Protocol over stdio.",
+        "steps": [
+          {
+            "id": "twoProcesses",
+            "title": "Two processes: client and server",
+            "description": "The editor extension does not analyze shell code in-process. It starts a second Node program and exchanges LSP messages over stdin/stdout.\n\n[Open the full interaction guide](command:bashLspExample.openInteractionGuide)",
+            "media": {
+              "markdown": "media/wt-01-two-processes.md"
+            },
+            "completionEvents": [
+              "onCommand:bashLspExample.openInteractionGuide"
+            ]
+          },
+          {
+            "id": "messageFlow",
+            "title": "Messages: open, change, diagnostics, hover",
+            "description": "After **initialize**, you will see **didOpen** / **didChange**, **publishDiagnostics** (Problems), and **hover** requests when you move the cursor. Turn on **bashLspExample.trace.server** to inspect traffic in the Output panel.",
+            "media": {
+              "markdown": "media/wt-02-message-flow.md"
+            }
+          },
+          {
+            "id": "tryIt",
+            "title": "Run the sample in an Extension Development Host",
+            "description": "Press **F5** (or **Run and Debug** → **Launch Extension**) to open a second window with this extension loaded, then open the demo script.\n\n[Open examples/demo.sh](command:bashLspExample.openDemo)",
+            "media": {
+              "markdown": "media/wt-03-try-it.md"
+            },
+            "completionEvents": [
+              "onCommand:bashLspExample.openDemo"
+            ]
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Bash LSP Example",
+      "properties": {
+        "bashLspExample.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Traces the communication between VS Code and the language server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "launch": "bash scripts/launch.sh"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
